@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тёмная библиотека | Кто твой герой?</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: #eee6d5;
+      font-family: Manrope, sans-serif;
+      background:
+        linear-gradient(#071020df, #071020f5),
+        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1800')
+        center/cover fixed;
+    }
+
+    header {
+      background: #09152a;
+      padding: 20px 7%;
+      border-bottom: 1px solid #b99a61;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      color: #d8b978;
+      font: 700 26px 'Cormorant Garamond', serif;
+    }
+
+    nav a {
+      color: #eee6d5;
+      margin-left: 20px;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    nav a:hover {
+      color: #d8b978;
+    }
+
+    .hero {
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 40px;
+      padding: 70px 8%;
+    }
+
+    .hero h1 {
+      font: 700 75px/0.95 'Cormorant Garamond', serif;
+    }
+
+    .hero h1 span {
+      color: #d8b978;
+    }
+
+    .hero p {
+      color: #c3c9d3;
+      line-height: 1.9;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 470px;
+      object-fit: cover;
+      border: 2px solid #b99a61;
+    }
+
+    button {
+      cursor: pointer;
+      padding: 13px 23px;
+      background: #c7a568;
+      border: 1px solid #c7a568;
+      color: #101a2c;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #ead3a4;
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 70px 8%;
+    }
+
+    .heading {
+      text-align: center;
+      font: 600 48px 'Cormorant Garamond', serif;
+      color: #d8b978;
+      margin-bottom: 35px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: #14213a;
+      border: 1px solid #786746;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .card h3 {
+      color: #d8b978;
+      font: 600 29px 'Cormorant Garamond', serif;
+    }
+
+    .card p {
+      color: #c1c9d6;
+      line-height: 1.7;
+    }
+
+    .card .symbol {
+      font-size: 40px;
+    }
+
+    #quiz {
+      max-width: 850px;
+      margin: auto;
+      background: #14213a;
+      padding: 35px;
+      border: 1px solid #b99a61;
+    }
+
+    #question {
+      font: 600 32px 'Cormorant Garamond', serif;
+      margin-bottom: 25px;
+    }
+
+    .answer {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 10px 0;
+      background: #1e304d;
+      color: white;
+      border: 1px solid #65748b;
+    }
+
+    .answer.selected {
+      background: #685638;
+      border-color: #e1bd78;
+    }
+
+    #result {
+      max-width: 1000px;
+      margin: 35px auto;
+      background: #14213a;
+      padding: 30px;
+      border: 1px solid #c7a568;
+    }
+
+    #result h2 {
+      font: 600 42px 'Cormorant Garamond', serif;
+      color: #d8b978;
+    }
+
+    .progress {
+      height: 6px;
+      background: #33415b;
+      margin: 20px 0;
+    }
+
+    #bar {
+      height: 6px;
+      background: #d8b978;
+      width: 0;
+    }
+
+    .recommendations {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 25px;
+    }
+
+    .item {
+      background: #0c172b;
+      border: 1px solid #596780;
+      overflow: hidden;
+    }
+
+    .item img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+    }
+
+    .item div {
+      padding: 15px;
+    }
+
+    .item h3 {
+      font: 600 25px 'Cormorant Garamond', serif;
+      color: #d8b978;
+    }
+
+    .item p {
+      font-size: 13px;
+      color: #c2c9d3;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .filters button {
+      padding: 9px 15px;
+    }
+
+    .game {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+      background: #14213a;
+      border: 1px solid #b99a61;
+      padding: 35px;
+    }
+
+    .game h3 {
+      font: 600 30px 'Cormorant Garamond', serif;
+    }
+
+    .game button {
+      margin: 7px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 35px;
+      color: #aeb8c9;
+      background: #081326;
+      border-top: 1px solid #b99a61;
+    }
+
+    @media (max-width: 750px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 55px;
+      }
+
+      .cards,
+      .recommendations {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      nav a {
+        margin-left: 7px;
+        font-size: 11px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .cards,
+      .recommendations {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">✦ ТЁМНАЯ БИБЛИОТЕКА</div>
+    <nav>
+      <a href="#research">Исследование</a>
+      <a href="#quiz">Тест</a>
+      <a href="#game">Игра</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <p style="color:#d8b978; letter-spacing:4px">
+          ЛИТЕРАТУРНО-ПСИХОЛОГИЧЕСКОЕ ИССЛЕДОВАНИЕ
+        </p>
+
+        <h1>Кто твой <span>герой?</span></h1>
+
+        <p>
+          Узнайте, какой литературный герой отражает ваш характер и какие
+          произведения помогут лучше понять себя.
+        </p>
+
+        <button onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">
+          Пройти тест
+        </button>
+      </div>
+
+      <img
+        src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=900"
+        alt="Книги в библиотеке"
+      >
+    </div>
+
+    <section id="research">
+      <h2 class="heading">Герои и внутренний мир</h2>
+
+      <div class="cards">
+        <article class="card">
+          <div class="symbol">♞</div>
+          <h3>Риск и выбор</h3>
+          <p>Литературные герои помогают увидеть разные способы принятия решений.</p>
+        </article>
+
+        <article class="card">
+          <div class="symbol">☾</div>
+          <h3>Самопознание</h3>
+          <p>Через характер героя читатель узнаёт собственные сильные стороны.</p>
+        </article>
+
+        <article class="card">
+          <div class="symbol">✦</div>
+          <h3>Внутренний рост</h3>
+          <p>Истории о преодолении показывают путь перемен и личного развития.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <h2 class="heading">Найди своего героя</h2>
+      <div id="question"></div>
+      <div id="answers"></div>
+      <div class="progress">
+        <div id="bar"></div>
+      </div>
+      <button id="next" disabled>Далее</button>
+    </section>
+
+    <section id="result" hidden>
+      <h2 id="resultTitle"></h2>
+      <p id="resultText"></p>
+
+      <h3 class="heading" style="font-size:34px">Рекомендации</h3>
+      <div class="recommendations" id="recommendations"></div>
+    </section>
+
+    <section id="game" class="game">
+      <h3>Мини-игра: выбери знак героя</h3>
+      <p>Нажмите на символ, который больше всего вам близок.</p>
+
+      <div id="gameButtons">
+        <button data-value="мудрость">✦ Мудрость</button>
+        <button data-value="смелость">♞ Смелость</button>
+        <button data-value="мечта">☾ Мечта</button>
+      </div>
+
+      <p id="gameResult"></p>
+    </section>
+  </main>
+
+  <footer>
+    ©️ 2026 Тёмная библиотека
+  </footer>
+
+  <script>
+    const questions = [
+      {
+        text: 'Какой поступок вам ближе?',
+        answers: [
+          ['Встать перед неизвестностью', 'смелость'],
+          ['Разобраться в тайне', 'мудрость'],
+          ['Следовать мечте', 'мечта']
+        ]
+      },
+      {
+        text: 'Что важнее в трудной ситуации?',
+        answers: [
+          ['Находить нестандартное решение', 'мудрость'],
+          ['Сделать решительный шаг', 'смелость'],
+          ['Не потерять веру в себя', 'мечта']
+        ]
+      },
+      {
+        text: 'Какая цель вдохновляет больше всего?',
+        answers: [
+          ['Защитить людей', 'смелость'],
+          ['Познать истину', 'мудрость'],
+          ['Создать нечто новое', 'мечта']
+        ]
+      }
+    ];
+
+    const library = {
+      смелость: {
+        title: 'Ваш герой — рыцарь приключений',
+        text: 'Вам свойственны решительность, стремление действовать и готовность защищать близких.',
+        books: [
+          ['«Маленький принц»', 'История о храбрости, дружбе и ответственности.', 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=700'],
+          ['«Гарри Поттер»', 'Серия о выборе, мужестве и силе дружбы.', 'https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=700'],
+          ['«Мастер и Маргарита»', 'Роман о любви, свободе выбора и нравственной стойкости.', 'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=700']
+        ]
+      },
+      мудрость: {
+        title: 'Ваш герой — мудрый странник',
+        text: 'Вам близки наблюдательность, размышления, поиск смысла и глубокое понимание людей.',
+        books: [
+          ['«Шерлок Холмс»', 'Расследования, логика и внимательность.', 'https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?w=700'],
+          ['«Алиса в Стране чудес»', 'История о любопытстве и необычном мышлении.', 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=700'],
+          ['«Старик и море»', 'Повесть о выдержке и внутренней силе.', 'https://images.unsplash.com/photo-1526243741027-444d633d7365?w=700']
+        ]
+      },
+      мечта: {
+        title: 'Ваш герой — мечтатель',
+        text: 'Вас ведут воображение, творческий поиск и желание создавать другой мир.',
+        books: [
+          ['«Вечера на хуторе близ Диканьки»', 'Фольклорные истории о фантазии и народной культуре.', 'https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=700'],
+          ['«Алхимик»', 'Роман о личном предназначении и путешествии к мечте.', 'https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=700'],
+          ['«Ночной дозор»', 'История о выборе, тайнах и борьбе миров.', 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=700']
+        ]
+      }
+    };
+
+    let currentQuestion = 0;
+    let selectedType = null;
+    const score = { смелость: 0, мудрость: 0, мечта: 0 };
+
+    const questionElement = document.getElementById('question');
+    const answersElement = document.getElementById('answers');
+    const nextButton = document.getElementById('next');
+    const bar = document.getElementById('bar');
+
+    function showQuestion() {
+      const question = questions[currentQuestion];
+      selectedType = null;
+      nextButton.disabled = true;
+      questionElement.textContent = question.text;
+      answersElement.innerHTML = '';
+
+      question.answers.forEach(([text, type]) => {
+        const button = document.createElement('button');
+        button.className = 'answer';
+        button.textContent = text;
+
+        button.addEventListener('click', () => {
+          document.querySelectorAll('.answer').forEach(item => {
+            item.classList.remove('selected');
+          });
+
+          button.classList.add('selected');
+          selectedType = type;
+          nextButton.disabled = false;
+        });
+
+        answersElement.appendChild(button);
+      });
+
+      bar.style.width = `${(currentQuestion / questions.length) * 100}%`;
+    }
+
+    nextButton.addEventListener('click', () => {
+      if (!selectedType) return;
+
+      score[selectedType]++;
+      currentQuestion++;
+
+      if (currentQuestion < questions.length) {
+        showQuestion();
+      } else {
+        bar.style.width = '100%';
+        showResult();
+      }
+    });
+
+    function showResult() {
+      let winner = 'мудрость';
+
+      for (const type in score) {
+        if (score[type] > score[winner]) {
+          winner = type;
+        }
+      }
+
+      const result = library[winner];
+      document.getElementById('resultTitle').textContent = result.title;
+      document.getElementById('resultText').textContent = result.text;
+
+      const recommendationsElement = document.getElementById('recommendations');
+      recommendationsElement.innerHTML = '';
+
+      result.books.forEach(([title, description, image]) => {
+        const item = document.createElement('article');
+        item.className = 'item';
+        item.innerHTML = `
+          <img src="${image}" alt="${title}">
+          <div>
+            <h3>${title}</h3>
+            <p>${description}</p>
+          </div>
+        `;
+        recommendationsElement.appendChild(item);
+      });
+
+      document.getElementById('result').hidden = false;
+      document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('#gameButtons button').forEach(button => {
+      button.addEventListener('click', () => {
+        document.getElementById('gameResult').textContent =
+          `Вы выбрали знак «${button.dataset.value}» — интересно, совпадёт ли он с результатом теста?`;
+      });
+    });
+
+    showQuestion();
+  </script>
+</body>
+</html>
